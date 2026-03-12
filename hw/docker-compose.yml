@@ -1,0 +1,21 @@
+version: "3"
+
+services:
+
+  postgres:
+    image: postgres
+    container_name: postgres-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 1221
+      POSTGRES_DB: productsdb
+    ports:
+      - "5432:5432"
+
+  api:
+    build: .
+    container_name: nest-api
+    ports:
+      - "3000:3000"
+    depends_on:
+      - postgres
